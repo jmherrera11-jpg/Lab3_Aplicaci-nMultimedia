@@ -1,0 +1,174 @@
+/* ---------- Reset y base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #222;
+  line-height: 1.6;
+}
+
+/* ---------- Header y Footer ---------- */
+.site-header, .site-footer {
+  background-color: #1c2b3a;
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+.site-footer {
+  padding: 1rem;
+  font-size: 0.85rem;
+}
+
+/* ---------- Secciones generales ---------- */
+.seccion {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+}
+
+.seccion h2 {
+  margin-bottom: 1rem;
+  color: #1c2b3a;
+  border-left: 5px solid #2b8aef;
+  padding-left: 0.6rem;
+}
+
+/* ---------- PASO 1: Galería responsiva ---------- */
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+}
+
+.galeria-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* PASO 4: interactividad hover en la galería */
+.galeria-item img:hover {
+  transform: scale(1.06);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- PASO 2: Audio ---------- */
+.audio-bloque {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.audio-bloque audio {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.controles-personalizados {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+
+.btn-audio {
+  background-color: #2b8aef;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background-color 0.25s ease, transform 0.15s ease;
+}
+
+.btn-audio:hover {
+  background-color: #1e6bc0;
+  transform: translateY(-2px);
+}
+
+/* ---------- PASO 3: Video banner local ---------- */
+.banner-video {
+  position: relative;
+  height: 380px;
+  overflow: hidden;
+  border-radius: 10px;
+  max-width: 1100px;
+}
+
+.video-banner {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+}
+
+.banner-overlay h2 {
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  animation: aparecer 1.2s ease-in-out;
+}
+
+/* PASO 4: animación con @keyframes */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Video externo responsivo (iframe) ---------- */
+.video-responsivo {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* proporción 16:9 */
+  height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.video-responsivo iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- Responsive general ---------- */
+@media (max-width: 600px) {
+  .site-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .banner-video {
+    height: 240px;
+  }
+}

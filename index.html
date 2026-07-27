@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica 3 - Aplicación de Multimedia en la Web</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <h1>Galería Multimedia Interactiva</h1>
+        <p>Práctica 3 - Interfaces y Multimedia</p>
+    </header>
+
+    <main>
+
+        <!-- PASO 1: Galería con <picture> (Art Direction) -->
+        <section id="galeria" class="seccion">
+            <h2>Galería de Imágenes Responsivas</h2>
+            <div class="galeria-grid">
+
+                <picture class="galeria-item">
+                    <source media="(min-width: 900px)" srcset="image/paisaje-pequeno.jpg">
+                    <source media="(min-width: 500px)" srcset="image/paisaje-pequeno.jpg">
+                    <img src="image/paisaje-pequeno.jpg" alt="Paisaje montañoso al atardecer">
+                </picture>
+
+                <picture class="galeria-item">
+                    <source media="(min-width: 900px)" srcset="image/ciudad-pequeno.jpg">
+                    <source media="(min-width: 500px)" srcset="image/ciudad-pequeno.jpg">
+                    <img src="image/ciudad-pequeno.jpg" alt="Vista nocturna de una ciudad">
+                </picture>
+
+                <picture class="galeria-item">
+                    <source media="(min-width: 900px)" srcset="image/bosque-pequeno.jpg">
+                    <source media="(min-width: 500px)" srcset="image/bosque-pequeno.jpg">
+                    <img src="image/bosque-pequeno.jpg" alt="Sendero dentro de un bosque">
+                </picture>
+
+            </div>
+        </section>
+
+        <!-- PASO 2: Reproductores de audio -->
+        <section id="audio" class="seccion">
+            <h2>Reproductores de Audio</h2>
+
+            <div class="audio-bloque">
+                <h3>Pista 1 (controles nativos)</h3>
+                <audio controls src="audio/Musica_Aleluya.mp3">
+                    Tu navegador no soporta el elemento de audio.
+                </audio>
+            </div>
+
+            <div class="audio-bloque">
+                <h3>Pista 2 (controles personalizados)</h3>
+                <audio id="audioOculto" src="audio/Musica_Plan.mp3" loop></audio>
+                <div class="controles-personalizados">
+                    <button id="btnPlay" class="btn-audio">▶ Reproducir</button>
+                    <button id="btnPause" class="btn-audio">⏸ Pausar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PASO 3: Video local (banner) + video externo -->
+        <section id="video-local" class="seccion banner-video">
+            <video autoplay muted loop poster="video/locura.jpg" class="video-banner">
+                <source src="video/plan.mp4" type="video/mp4">
+                Tu navegador no soporta el elemento de video.
+            </video>
+            <div class="banner-overlay">
+                <h2>Banner Dinámico de Fondo</h2>
+            </div>
+        </section>
+
+        <section id="video-externo" class="seccion">
+            <h2>Video Externo (Streaming)</h2>
+            <div class="video-responsivo">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/nSMhZeLioGw?si=n79ynwlqKsP3pTVe"
+                    title="YouTube video player" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 - Práctica 3, Interfaces y Multimedia - ESPE</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
